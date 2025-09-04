@@ -1,0 +1,95 @@
+[tool.poetry]
+name = "llm-training-toolkit"
+version = "0.1.0"
+description = "A comprehensive toolkit for LLM pretraining and supervised fine-tuning"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "llm_pretrain"}, {include = "llm_sft"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+sentencepiece = "*"
+accelerate = "0.24.1"
+datasets = "*"
+tqdm = "*"
+xformers = "*"
+peft = "*"
+deepspeed = "*"
+rouge_score = "*"
+fire = "*"
+wandb = "*"
+openai = "*"
+tensorboard = "*"
+tokenizers = ">=0.12.1,<0.15"
+transformers = "4.34.0"
+torch = ">=1.13.0"
+tensorflow = "*"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=llm_pretrain",
+    "--cov=llm_sft",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+    "--cov-fail-under=80"
+]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "unit: marks tests as unit tests (fast, isolated)",
+    "integration: marks tests as integration tests (slower, may require external resources)",
+    "slow: marks tests as slow running tests"
+]
+
+[tool.coverage.run]
+source = ["llm_pretrain", "llm_sft"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/virtualenv/*",
+    "*/.venv/*",
+    "*/setup.py",
+    "*/conftest.py"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod"
+]
+show_missing = true
+skip_covered = false
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
